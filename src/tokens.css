@@ -1,0 +1,36 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: #ffb4a8; --color-success: #b6dfb5;
+  --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: #0b1020; --color-paper-2: #111a2c; --color-paper-3: #1d2a40;
+  --color-ink: #f5efdd; --color-ink-2: #d1d9e5; --color-muted: #a5b5cc;
+  --color-rule: #364763; --color-field-border: #7c91ad;
+  --color-accent: #ffda6a; --color-accent-ink: #201a0d; --color-focus: #ffe79b;
+  --color-gold: #ffda6a; --color-art-paper: #152239; --color-art-ink: #c2d8e4;
+  --color-mint: #9cdbbf; --color-grid: #1b2940; --color-shadow: #050916;
+  --color-health: #f26973; --color-level: #70a7ff; --color-experience: #ffda6a;
+  --color-rpg-frame: #c2cede; --color-rpg-track: #29364b;
+  --color-branch-languages: #a9c7d0; --color-branch-web: #a9caaa; --color-branch-backend: #d1bd8d;
+  --color-branch-cloud: #c5b8d4; --color-branch-databases: #d6b8a4; --color-branch-tools: #d4aeb9; --color-branch-concepts: #bdc5de;
+  --font-display: 'Press Start 2P', monospace;
+  --font-body: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: 'Press Start 2P', monospace;
+  --radius-card: 0px; --radius-pill: 0px; --rule-hair: 1px; --shadow-card: 4px 4px 0 var(--color-shadow);
+  --tracking-display: -0.02em;
+  --background: var(--color-paper); --foreground: var(--color-ink);
+  --card: var(--color-paper-2); --card-foreground: var(--color-ink);
+  --popover: var(--color-paper-2); --popover-foreground: var(--color-ink);
+  --primary: var(--color-accent); --primary-foreground: var(--color-accent-ink);
+  --secondary: var(--color-paper-3); --secondary-foreground: var(--color-ink);
+  --muted: var(--color-paper-2); --muted-foreground: var(--color-muted);
+  --accent: var(--color-paper-3); --accent-foreground: var(--color-ink);
+  --destructive: var(--color-error); --destructive-foreground: var(--color-paper);
+  --border: var(--color-rule); --input: var(--color-field-border); --ring: var(--color-focus);
+  --radius: 0px;
+}
