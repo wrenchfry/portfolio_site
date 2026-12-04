@@ -10,7 +10,7 @@ import { QuestLogSection } from './components/sections/QuestLogSection'
 import { SkillTreeSection } from './components/sections/SkillTreeSection'
 import { useBootSequence } from './hooks/useBootSequence'
 import { useGithubProfile } from './hooks/useGithubProfile'
-import { usePortfolioContent } from './hooks/usePortfolioContent'
+import { buildPortfolio } from './data/portfolio'
 import { useTypewriter } from './hooks/useTypewriter'
 
 const bootMessages = [
@@ -30,7 +30,7 @@ const heroPhrases = [
 
 function App() {
   const github = useGithubProfile('wrenchfry')
-  const { content } = usePortfolioContent(github.data)
+  const content = buildPortfolio(github.data)
   const boot = useBootSequence(bootMessages)
   const typewriter = useTypewriter(heroPhrases)
 
