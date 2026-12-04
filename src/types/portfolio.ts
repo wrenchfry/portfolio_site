@@ -22,21 +22,19 @@ export interface SiteProfile {
 
 export type SkillBranch =
   | 'languages'
-  | 'web'
-  | 'backend'
-  | 'cloud'
-  | 'databases'
-  | 'tools'
-  | 'concepts'
+  | 'backend-data'
+  | 'frontend'
+  | 'cloud-tools'
+  | 'practices'
 
-export type SkillSource = 'Self taught' | 'School'
+export type SkillSource = 'Self taught' | 'School' | 'CV' | 'Project work'
 
 export interface SkillNode {
   id: string
   name: string
   branch: SkillBranch
   kind: 'root' | 'skill'
-  mastery: number
+  mastery?: number
   description: string
   icon: string
   shortLabel?: string
@@ -56,7 +54,7 @@ export interface QuestCard {
   liveUrl?: string
   xp: number
   updatedAt?: string
-  source: 'supabase' | 'github'
+  source: 'github'
 }
 
 export interface AchievementCard {
@@ -82,6 +80,12 @@ export interface RepoSummary {
   archived: boolean
   fork: boolean
   size: number
+}
+
+export interface GithubContributor {
+  login: string
+  avatarUrl: string
+  profileUrl: string
 }
 
 export interface GithubProfile {

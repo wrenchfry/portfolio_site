@@ -5,12 +5,13 @@ interface WrenchfrySpriteProps {
   scale: number
   className?: string
   interactive?: boolean
+  portrait?: boolean
 }
 
 export function WrenchfrySprite({
   scale,
   className,
-  interactive = true,
+  portrait = false,
 }: WrenchfrySpriteProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
@@ -22,67 +23,29 @@ export function WrenchfrySprite({
       return
     }
 
-    let animationFrame = 0
-    let spillFrame = 0
-    let walkTimer = 0
-    let bounceDirection = -1
-    let bounceValue = 0
-    let walking = false
-    let scrollTimeout = 0
-
-    const animate = () => {
-      if (interactive && walking) {
-        walkTimer += 1
-        bounceValue += bounceDirection * 0.9
-
-        if (bounceValue <= -4) {
-          bounceDirection = 1
-        }
-
-        if (bounceValue >= 0) {
-          bounceDirection = -1
-        }
-
-        spillFrame = walkTimer % 16 < 8 ? 1 : 2
-      } else {
-        bounceValue *= 0.8
-        spillFrame = Math.max(0, spillFrame - 1)
-        walkTimer = 0
-      }
-
-      drawWrenchfry(context, scale, Math.round(bounceValue), spillFrame)
-      animationFrame = window.requestAnimationFrame(animate)
+    if (portrait) {
+      const full = document.createElement('canvas')
+      full.width = SPRITE_WIDTH * scale
+      full.height = SPRITE_HEIGHT * scale
+      const fullContext = full.getContext('2d')
+      if (!fullContext) return
+      drawWrenchfry(fullContext, scale, 0, 0)
+      context.imageSmoothingEnabled = false
+      context.clearRect(0, 0, canvas.width, canvas.height)
+      context.drawImage(full, 2 * scale, 0, 24 * scale, 23 * scale, 0, 0, canvas.width, canvas.height)
+    } else {
+      drawWrenchfry(context, scale, 0, 0)
     }
-
-    const onScroll = () => {
-      if (!interactive) {
-        return
-      }
-
-      walking = true
-      window.clearTimeout(scrollTimeout)
-      scrollTimeout = window.setTimeout(() => {
-        walking = false
-      }, 360)
-    }
-
-    drawWrenchfry(context, scale, 0, 0)
-    animate()
-    window.addEventListener('scroll', onScroll, { passive: true })
-
-    return () => {
-      window.cancelAnimationFrame(animationFrame)
-      window.clearTimeout(scrollTimeout)
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [interactive, scale])
+  }, [scale, portrait])
 
   return (
     <canvas
+      role="img"
+      aria-label={portrait ? 'Wrenchfry upper-body pixel portrait with red cap and coffee' : 'Wrenchfry, a pixel-art character holding a coffee'}
       className={`pixel-canvas ${className ?? ''}`}
-      height={SPRITE_HEIGHT * scale}
+      height={(portrait ? 23 : SPRITE_HEIGHT) * scale}
       ref={canvasRef}
-      width={SPRITE_WIDTH * scale}
+      width={(portrait ? 24 : SPRITE_WIDTH) * scale}
     />
   )
 }

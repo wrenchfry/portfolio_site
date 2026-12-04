@@ -42,58 +42,36 @@ interface BirthdayStats {
   age: number
   ageProgress: number
   xpProgress: number
+  daysElapsed: number
+  daysInYear: number
   isBirthday: boolean
   daysUntilBirthday: number
 }
 
-function startOfDay(date: Date) {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate())
-}
-
 export function getBirthdayStats(birthDate: string, reference = new Date()): BirthdayStats {
-  const birth = new Date(birthDate)
-  const today = startOfDay(reference)
-  const birthdayThisYear = new Date(
-    today.getFullYear(),
-    birth.getMonth(),
-    birth.getDate(),
-  )
-
-  const isBirthday = today.getTime() === birthdayThisYear.getTime()
-  const hasHadBirthday = today.getTime() >= birthdayThisYear.getTime()
-  const age =
-    today.getFullYear() -
-    birth.getFullYear() -
-    (hasHadBirthday ? 0 : 1)
-
-  const lastBirthday = hasHadBirthday
-    ? birthdayThisYear
-    : new Date(today.getFullYear() - 1, birth.getMonth(), birth.getDate())
-
-  const upcomingBirthday = hasHadBirthday && !isBirthday
-    ? new Date(today.getFullYear() + 1, birth.getMonth(), birth.getDate())
-    : birthdayThisYear
-
-  const cycleEnd = isBirthday
-    ? new Date(today.getFullYear() + 1, birth.getMonth(), birth.getDate())
-    : upcomingBirthday
-
-  const cycleDuration = cycleEnd.getTime() - lastBirthday.getTime()
-  const cycleElapsed = isBirthday
-    ? cycleDuration
-    : today.getTime() - lastBirthday.getTime()
-
+  // Calendar-day progress in the owner's timezone; UTC stamps avoid DST drift.
+  const parts = new Intl.DateTimeFormat('en-ZA', {
+    timeZone: 'Africa/Johannesburg', year: 'numeric', month: 'numeric', day: 'numeric',
+  }).formatToParts(reference)
+  const part = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find((item) => item.type === type)?.value)
+  const year = part('year')
+  const [birthYear, birthMonth, birthDay] = birthDate.split('-').map(Number)
+  const today = Date.UTC(year, part('month') - 1, part('day'))
+  const birthdayThisYear = Date.UTC(year, birthMonth - 1, birthDay)
+  const hasHadBirthday = today >= birthdayThisYear
+  const age = Math.max(0, year - birthYear - (hasHadBirthday ? 0 : 1))
+  const lastBirthday = Date.UTC(year - (hasHadBirthday ? 0 : 1), birthMonth - 1, birthDay)
+  const nextBirthday = Date.UTC(year + (hasHadBirthday ? 1 : 0), birthMonth - 1, birthDay)
+  const day = 86_400_000
+  const daysElapsed = Math.round((today - lastBirthday) / day)
+  const daysInYear = Math.round((nextBirthday - lastBirthday) / day)
   return {
     age,
-    ageProgress: clamp(age, 0, 100),
-    xpProgress: isBirthday
-      ? 100
-      : clamp(Math.round((cycleElapsed / cycleDuration) * 100), 0, 99),
-    isBirthday,
-    daysUntilBirthday: isBirthday
-      ? 0
-      : Math.ceil(
-          (upcomingBirthday.getTime() - today.getTime()) / (1000 * 60 * 60 * 24),
-        ),
+    ageProgress: clamp(age / 200 * 100, 0, 100),
+    xpProgress: clamp(daysElapsed / daysInYear * 100, 0, 100),
+    daysElapsed,
+    daysInYear,
+    isBirthday: today === birthdayThisYear,
+    daysUntilBirthday: Math.round((nextBirthday - today) / day),
   }
 }

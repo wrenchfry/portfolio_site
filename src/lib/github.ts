@@ -1,4 +1,4 @@
-import type { GithubProfile, RepoSummary } from '../types/portfolio'
+import type { GithubContributor, GithubProfile, RepoSummary } from '../types/portfolio'
 
 interface GithubUserResponse {
   login: string
@@ -31,6 +31,28 @@ interface GithubRepoResponse {
 const headers = {
   Accept: 'application/vnd.github+json',
   'X-GitHub-Api-Version': '2022-11-28',
+}
+
+const contributorRequests = new Map<string, Promise<GithubContributor[]>>()
+
+export function fetchRepoContributors(repoUrl: string): Promise<GithubContributor[]> {
+  const url = new URL(repoUrl)
+  if (url.hostname !== 'github.com' || !/^\/[\w.-]+\/[\w.-]+\/?$/.test(url.pathname)) {
+    return Promise.reject(new Error('Invalid GitHub repository URL.'))
+  }
+  const path = url.pathname.replace(/\/$/, '')
+  const cached = contributorRequests.get(path)
+  if (cached) return cached
+  const request = fetch(`https://api.github.com/repos${path}/contributors?per_page=100`, { headers, signal: AbortSignal.timeout(10000) }).then(async response => {
+    if (response.status === 204) return []
+    if (!response.ok) throw new Error(await parseGithubError(response))
+    const data = await response.json() as { login: string; avatar_url: string; html_url: string; type: string }[]
+    return data.filter(person => person.type !== 'Bot' && person.login && person.avatar_url && person.html_url).slice(0, 12).map(person => ({
+      login: person.login, avatarUrl: person.avatar_url, profileUrl: person.html_url,
+    }))
+  }).catch(error => { contributorRequests.delete(path); throw error })
+  contributorRequests.set(path, request)
+  return request
 }
 
 async function parseGithubError(response: Response) {

@@ -1,0 +1,24 @@
+Contact-section artwork
+=======================
+
+Pigeon Pixel
+Artist: kangjung
+Source: https://kangjung.itch.io/pigeon-pixel
+Original file: pigeon_walking-Sheet.png
+Used in this portfolio under the creator's stated permissions:
+"You can use the art provided by this asset pack for personal and commercial use."
+"You cannot redistribute this asset pack."
+The original PNG is unchanged. One still walking frame is displayed at 4x scale.
+The full downloadable asset pack is not included.
+
+Envelope (sealed)
+Artist: Jordan Irwin (AntumDeluge)
+Source: https://opengameart.org/content/envelope
+Original file: envelope_sealed.png
+License: Creative Commons Attribution 4.0 International
+License link: https://creativecommons.org/licenses/by/4.0/
+Full license text: pixel-art-license.txt
+The original PNG is unchanged and displayed at 2x scale.
+
+The envelope is positioned at the pigeon's beak using CSS.
+No endorsement by the original artists is implied.
