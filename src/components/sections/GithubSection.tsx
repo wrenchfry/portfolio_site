@@ -1,91 +1,36 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
 import { SectionHeading } from '../layout/SectionHeading'
-import { formatMonthYear } from '../../lib/utils'
+import { Button } from '../ui/button'
+import { formatShortNumber } from '../../lib/utils'
+import { QuestLogSection } from './QuestLogSection'
+import { repositorySnapshot } from '../../data/repositorySnapshot'
 import type { useGithubProfile } from '../../hooks/useGithubProfile'
 
 type GithubState = ReturnType<typeof useGithubProfile>
-
-interface GithubSectionProps {
-  github: GithubState
-}
-
 const statLabels = [
-  { key: 'publicRepos', label: 'repos' },
-  { key: 'followers', label: 'followers' },
-  { key: 'following', label: 'following' },
-  { key: 'totalStars', label: 'stars' },
+  { key: 'publicRepos', label: 'Public repos' },
+  { key: 'followers', label: 'Followers' },
+  { key: 'following', label: 'Following' },
+  { key: 'totalStars', label: 'Stars' },
 ] as const
-
-export function GithubSection({ github }: GithubSectionProps) {
+export function GithubSection({ github }: { github: GithubState }) {
+  const [showAll, setShowAll] = useState(false)
+  const repos = github.data?.repos ?? repositorySnapshot
+  const visibleRepos = showAll ? repos : repos.slice(0, 6)
   return (
-    <section className="section-shell" id="github">
-      <SectionHeading
-        kicker="GitHub Activity"
-        subtitle="Live stats and repository activity pulled directly from the GitHub REST API."
-        title="Activity log"
-      />
-
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {statLabels.map((item, index) => (
-          <motion.article
-            className="panel border border-white/10 px-5 py-4 text-center"
-            initial={{ opacity: 0, y: 16 }}
-            key={item.key}
-            transition={{ delay: 0.05 * index, duration: 0.4 }}
-            viewport={{ once: true, amount: 0.2 }}
-            whileInView={{ opacity: 1, y: 0 }}
-          >
-            <p className="font-display text-sm text-neon-cyan">
-              {github.data ? github.data[item.key] : github.status === 'error' ? 'ERR' : '...'}
-            </p>
-            <p className="mt-2 text-xs uppercase tracking-[0.2em] text-ice-dim">
-              {item.label}
-            </p>
-          </motion.article>
-        ))}
+    <section className="section-shell work-section" id="github">
+      <div className="work-heading">
+        <SectionHeading kicker="Quest Log" title="Quest log" subtitle="Projects, experiments, and the code behind them." />
+        <Button asChild variant="outline">{github.data ? <a href={github.data.htmlUrl} rel="noreferrer" target="_blank">Open GitHub</a> : <a href="https://github.com/wrenchfry" rel="noreferrer" target="_blank">Open GitHub</a>}</Button>
       </div>
-
-      {github.status === 'error' ? (
-        <p className="mt-6 text-base leading-7 text-rose-300">{github.error}</p>
-      ) : null}
-
-      <div className="mt-8 grid gap-5 xl:grid-cols-2">
-        {github.data?.repos.map((repo, index) => (
-          <motion.a
-            className="panel group border border-white/10 p-5 transition hover:-translate-y-1 hover:border-neon-cyan/40 hover:shadow-cyan"
-            href={repo.url}
-            initial={{ opacity: 0, y: 16 }}
-            key={repo.id}
-            rel="noreferrer"
-            target="_blank"
-            transition={{ delay: 0.03 * index, duration: 0.36 }}
-            viewport={{ once: true, amount: 0.15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="font-display text-[0.58rem] uppercase tracking-[0.22em] text-neon-cyan">
-                  {repo.name}
-                </p>
-                <p className="mt-2 text-sm uppercase tracking-[0.18em] text-ice-dim">
-                  {repo.language || 'repo'} | updated {formatMonthYear(repo.updatedAt)}
-                </p>
-              </div>
-              <span className="rounded-full border border-neon-green/20 bg-neon-green/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-neon-green">
-                * {repo.stars}
-              </span>
-            </div>
-            <p className="mt-4 text-base leading-7 text-ice-dim">
-              {repo.description || 'Repository description unavailable.'}
-            </p>
-            {repo.homepage ? (
-              <span className="mt-4 inline-flex text-sm uppercase tracking-[0.2em] text-neon-gold group-hover:text-neon-cyan">
-                live deploy online
-              </span>
-            ) : null}
-          </motion.a>
-        ))}
-      </div>
+      {github.data ? <dl className="github-stats">
+        {statLabels.map((item) => <div key={item.key}><dt>{item.label}</dt><dd>{github.data ? item.key === 'totalStars' ? formatShortNumber(github.data[item.key]) : github.data[item.key] : github.status === 'error' ? 'Unavailable' : '…'}</dd></div>)}
+      </dl> : null}
+      {github.status === 'loading' ? <p className="data-notice" role="status">Refreshing GitHub. Showing a saved project list for now.</p> : null}
+      {github.status === 'error' ? <p className="data-notice" role="status">Live GitHub data is unavailable. Showing public repositories saved on 3 December 2026.</p> : null}
+      {github.status === 'ready' && repos.length === 0 ? <p className="data-notice">No public repositories to show yet.</p> : null}
+      <QuestLogSection repos={visibleRepos} />
+      {repos.length > 6 ? <Button variant="outline" className="mt-8" aria-expanded={showAll} onClick={() => setShowAll((current) => !current)}>{showAll ? 'Show fewer repositories' : `View all ${repos.length} repositories`}</Button> : null}
     </section>
   )
 }

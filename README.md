@@ -4,65 +4,20 @@
 
 # Lesego Sindani Portfolio
 
-Portfolio site built with React, Vite, Tailwind CSS, Framer Motion, the Canvas API, Supabase, EmailJS, and the GitHub REST API.
+My portfolio, built around a retro RPG theme. It brings together my projects, skills, personal milestones, and contact details.
+
+## Features
+
+- A Player 1 profile card with a still pixel portrait, age-based level, and birthday progress.
+- A quest log with GitHub repositories, contributor profiles, and project links.
+- A connected skill map with category hubs and individual skill details.
+- Milestones from study, personal life, and project work.
+- A contact form with a direct email link.
 
 ## Stack
 
-- React + Vite
-- Tailwind CSS
-- Framer Motion
-- HTML Canvas API
-- Supabase
-- EmailJS
-- GitHub REST API
+React, TypeScript, Vite, Tailwind CSS, shadcn/ui, react-force-graph-2d, HTML Canvas, EmailJS, and the GitHub REST API.
 
-## Local setup
+## Artwork
 
-1. Install dependencies:
-
-```bash
-npm install
-```
-
-2. Copy `.env.example` to `.env`.
-3. Add your Supabase and EmailJS keys if you want live content and frontend email sending.
-4. Start the app:
-
-```bash
-npm run dev
-```
-
-## Environment variables
-
-```bash
-VITE_BASE_PATH=/
-VITE_SUPABASE_URL=
-VITE_SUPABASE_ANON_KEY=
-VITE_EMAILJS_PUBLIC_KEY=
-VITE_EMAILJS_SERVICE_ID=
-VITE_EMAILJS_TEMPLATE_ID=
-```
-
-## Supabase setup
-
-1. Create a free Supabase project.
-2. Open the SQL editor.
-3. Run [`supabase/schema.sql`](./supabase/schema.sql).
-4. Copy the project URL and anon key into `.env`.
-
-If Supabase is not configured, the site uses the built-in portfolio content.
-
-## EmailJS setup
-
-1. Create a free EmailJS account and connect your inbox.
-2. Create a service and template.
-3. Use these template variables:
-
-```text
-from_name
-reply_to
-message
-to_email
-```
-
-4. Copy the public key, service ID, and template ID into `.env`.
+The contact-section pigeon is by kangjung, used with permission for personal and commercial projects. The envelope is by AntumDeluge under CC BY 4.0. Source links and licence details are in [the artwork credits](public/pixel-art-credits.txt).

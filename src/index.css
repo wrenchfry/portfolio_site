@@ -31,7 +31,6 @@ a:hover { text-decoration-color: var(--color-accent); }
 .site-header nav a:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 6px; }
 .skip-link { position: absolute; left: var(--space-md); top: var(--space-md); transform: translateY(-200%); background: var(--color-accent); color: var(--color-accent-ink); padding: var(--space-sm) var(--space-md); }
 .skip-link:focus { transform: none; }
-.boot-status { position: fixed; bottom: var(--space-md); right: var(--space-md); z-index: var(--z-toast); background: var(--color-paper-3); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-card); font-size: var(--text-sm); color: var(--color-ink-2); pointer-events: none; }
 .section-shell { position: relative; min-width: 0; scroll-margin-top: var(--space-xl); }
 .hero { min-height: calc(100svh - 100px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); column-gap: var(--space-2xl); align-items: center; padding-block: var(--space-xl) var(--space-lg); }
 .portfolio-intro { padding-bottom: var(--space-lg); }
@@ -159,7 +158,6 @@ h3 { font-family: var(--font-body); letter-spacing: -.02em; }
 .site-footer { padding-block: var(--space-lg) var(--space-xl); }
 .footer-inner { border-top: 1px solid var(--color-rule); display: flex; justify-content: space-between; gap: var(--space-lg); padding-top: var(--space-lg); color: var(--color-muted); font-size: var(--text-sm); }
 
-/* Shared controls keep the shadcn semantics and use this portfolio's tokens. */
 @layer base { * { border-color: var(--color-rule); } }
 @layer components {
   .panel { border-radius: var(--radius-card); }
