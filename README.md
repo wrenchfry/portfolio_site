@@ -8,7 +8,7 @@ My portfolio, built around a retro RPG theme. It brings together my projects, sk
 
 ## Features
 
-- A Player 1 profile card with a still pixel portrait, age-based level, and birthday progress.
+- A wrenchfry profile card with a still pixel portrait, age-based level, and birthday progress.
 - A quest log with GitHub repositories, contributor profiles, and project links.
 - A connected skill map with category hubs and individual skill details.
 - Milestones from study, personal life, and project work.

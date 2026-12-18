@@ -14,7 +14,7 @@ export function PlayerCard({ profile }: { profile: SiteProfile }) {
         <aside className="player-profile rpg-player-card" aria-labelledby="player-card-title">
           <div className="player-identity">
             <div className="player-avatar"><WrenchfrySprite scale={4} interactive={false} portrait /></div>
-            <div className="player-card-name"><h2 id="player-card-title">Player 1</h2><p>Developer</p></div>
+            <div className="player-card-name"><h2 id="player-card-title">wrenchfry</h2><p>Developer</p></div>
             <span className="player-level-badge">Lv. {level}</span>
           </div>
           <dl className="player-stats">{bars.map((bar) => <div key={bar.id}>

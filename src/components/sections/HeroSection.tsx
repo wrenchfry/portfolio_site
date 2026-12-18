@@ -13,7 +13,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
         <p className="hero-description">{profile.headline}</p>
         <div className="hero-actions">
           <Button asChild><a href="#github">Explore my work</a></Button>
-          <Button asChild variant="outline"><a download href={`${import.meta.env.BASE_URL}Lesego_Sindani_JRDEV_CV.pdf`}>Download CV</a></Button>
+          <Button asChild variant="outline"><a download="Lesego_Sindani_Software_Developer_CV.pdf" href={`${import.meta.env.BASE_URL}Lesego_Sindani_Software_Developer_CV.pdf`}>Download CV</a></Button>
         </div>
         <p className="hero-availability">{profile.availability}</p>
       </div>
