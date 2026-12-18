@@ -29,10 +29,9 @@ export function ContactSection({ profile }: { profile: SiteProfile }) {
       setFormState({ name: '', email: '', message: '' })
       setNotice('Message sent successfully.')
     } catch (error) {
-      console.error('EmailJS error:', error)
       setNotice(error instanceof Error && error.message === 'The contact form is not configured yet.'
         ? 'The contact form is temporarily unavailable. Please email me directly.'
-        : 'The message could not be sent right now. Please try again later.')
+        : 'The message could not be sent right now. Please try again or email me directly.')
     } finally {
       setIsSending(false)
     }
